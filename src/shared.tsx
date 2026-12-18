@@ -8,7 +8,7 @@ export type Agenda={geofence?:{lat:number;lng:number;radius_m:number}|null;id:st
 
 export const API=((import.meta as unknown as {env:Record<string,string|undefined>}).env.VITE_API_URL || 'http://127.0.0.1:3005').replace(/\/$/,'');
 
-export async function request<T>(path:string,options:RequestInit={}):Promise<T>{const r=await fetch(API+path,{...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(e.message||'Tidak dapat menghubungi API preview lokal.');}return r.json();}
+export async function request<T>(path:string,options:RequestInit={}):Promise<T>{const r=await fetch(API+path,{...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(e.message||'Tidak dapat menghubungi server. Periksa koneksi dan gunakan alamat HTTPS.');}return r.json();}
 
 export async function download(path:string,name:string){const r=await fetch(API+path);if(!r.ok)throw Error('Unduhan belum tersedia');const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);}
 
